@@ -77,11 +77,13 @@ jobs:
         shell: bash -l {0}
         run: pip install py-mkl-pardiso
 
-      # Petsc4py is not available on Windows
+      # Petsc4py is not available on Windows. Name the MPI library, or conda may
+      # pick MPICH, with which some Ubuntu runners killed pytest (exit code 143)
+      # before it ran any test.
       - name: Install POSIX-only dependencies
         if: matrix.os != 'windows-latest'
         shell: bash -l {0}
-        run: conda install -y -c conda-forge petsc4py
+        run: conda install -y -c conda-forge petsc4py openmpi
 
       # macldlt (Apple Accelerate) is macOS only
       - name: Install macldlt (macOS only)
@@ -137,7 +139,7 @@ jobs:
           path: dist/*
 
       - name: Publish to PyPI (Trusted Publishing)
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33  # v1.14.2
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
         with:
           print-hash: true
           # repository-url: https://test.pypi.org/legacy/

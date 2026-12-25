@@ -1,5 +1,15 @@
 # QTQP
 
+> [!WARNING]
+> # QTQP is deprecated and no longer maintained
+>
+> ## Please use [cpo3](https://github.com/cpo3-org/cpo3) instead
+>
+> cpo3 also solves convex linear and quadratic programs. Its API is different,
+> so see its [getting-started guide](https://cpo3-org.github.io/getting-started/)
+> to switch. No further QTQP releases or fixes are planned, and issues and pull
+> requests here may not get a response.
+
 [![Build Status](https://github.com/google-deepmind/qtqp/actions/workflows/ci.yml/badge.svg)](https://github.com/google-deepmind/qtqp/actions/workflows/ci.yml)
 
 The cutie QP solver is a primal-dual interior point method for solving
@@ -530,18 +540,18 @@ python -m pip install cupy-cuda12x
 
 ## Citing this work
 
-Coming soon, in the meantime the closest work is:
+If you use QTQP in your research, please cite our
+[paper](https://arxiv.org/abs/2611.18403):
 
 ```bibtex
-@article{odonoghue:21,
-    author       = {Brendan O'Donoghue},
-    title        = {Operator Splitting for a Homogeneous Embedding of the Linear Complementarity Problem},
-    journal      = {{SIAM} Journal on Optimization},
-    month        = {August},
-    year         = {2021},
-    volume       = {31},
-    issue        = {3},
-    pages        = {1999-2023},
+@misc{cpo3,
+  title         = {Strongly Monotone Central Path Equations for Quadratic Cone Programs},
+  author        = {Michael Cummins and Matteo Santamaria and Brendan O'Donoghue},
+  year          = {2026},
+  eprint        = {2611.18403},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  url           = {https://arxiv.org/abs/2611.18403}
 }
 ```
 

@@ -3420,7 +3420,7 @@ def test_centrality_correctors_solve(mcc, seed):
 
 def test_adaptive_step_size_default_on_and_off_agree():
   """The default (adaptive) and the legacy constant schedule reach the
-  same optimum, and the default is the adaptive schedule (bitwise)."""
+  same optimum, and the default is the adaptive schedule."""
   rng = np.random.default_rng(7700)
   m, n, z = 50, 30, 5
   a, b, c, p = _gen_feasible(m, n, z, random_state=rng)
@@ -3429,7 +3429,9 @@ def test_adaptive_step_size_default_on_and_off_agree():
   sol_t = qtqp.QTQP(a=a, b=b, c=c, z=z, p=p).solve(
       adaptive_step_size=True, **kw
   )
-  np.testing.assert_array_equal(sol_d.x, sol_t.x)
+  # Repeated solves differ by up to about 4e-10 on Windows; the constant
+  # schedule moves x by about 5e-3 here.
+  np.testing.assert_allclose(sol_d.x, sol_t.x, rtol=0, atol=1e-6)
   sol_a = sol_d
   sol_b = qtqp.QTQP(a=a, b=b, c=c, z=z, p=p).solve(
       adaptive_step_size=False, verbose=False
