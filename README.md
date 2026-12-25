@@ -1,8 +1,9 @@
 # QTQP
 
 > [!WARNING]
-> **QTQP is deprecated and no longer maintained. Please use
-> [cpo3](https://github.com/cpo3-org/cpo3) instead.**
+> # QTQP is deprecated and no longer maintained
+>
+> ## Please use [cpo3](https://github.com/cpo3-org/cpo3) instead
 >
 > cpo3 also solves convex linear and quadratic programs. Its API is different,
 > so see its [getting-started guide](https://cpo3-org.github.io/getting-started/)
